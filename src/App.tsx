@@ -1,6 +1,7 @@
 import { Button } from "./components/buttons";
 import Carousel from "./components/carousel";
 import { Footer, Header } from "./components/layouts";
+import { exampleProjects } from "./data";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           title="My Designs"
           description="Fully custom mockups, flows and prototypes made using Figma"
           type="design"
+          projects={exampleProjects}
         />
       </div>
 

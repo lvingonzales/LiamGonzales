@@ -19,8 +19,14 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 
   @media (max-width: 1024px) {
     font-size: 16px;
   }
+}
+
+html.nav-active {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }

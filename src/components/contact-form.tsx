@@ -1,0 +1,74 @@
+import { Button } from "./buttons";
+
+export default function ContactForm() {
+  return (
+    <div id="contact-form" className="flex flex-col gap-2.5 scroll-mt-[110px]">
+      <div className="flex flex-col justify-center gap-1 px-8">
+        <h5 className="text-darkred text-4xl">Contact me</h5>
+        <p>
+          Inquiries can be made to{" "}
+          <a className="underline" href="mailto:lvingonzales15@gmail.com">
+            lvingonzales15@gmail.com &gt;
+          </a>
+        </p>
+      </div>
+
+      <form action="" className="px-8 flex flex-col py-8 gap-2.5">
+        <div>
+          <input
+            type="text"
+            aria-label="Name"
+            name="name"
+            required
+            placeholder="Name"
+            className="w-full bg-darkred rounded-full text-background text-xs px-4 py-2.5"
+          />
+        </div>
+        <div>
+          <input
+            type="email"
+            aria-label="Email"
+            name="email"
+            required
+            placeholder="Email"
+            className="w-full bg-darkred rounded-full text-background text-xs px-4 py-2.5"
+          />
+        </div>
+        <div>
+          <input
+            type="tel"
+            name="phone"
+            aria-label="Phone Number"
+            placeholder="Phone Number"
+            className="w-full bg-darkred rounded-full text-background text-xs px-4 py-2.5"
+          />
+        </div>
+        <div>
+          <input
+            type="text"
+            name="subject"
+            aria-label="Subject"
+            required
+            placeholder="Subject"
+            className="w-full bg-darkred rounded-full text-background text-xs px-4 py-2.5"
+          />
+        </div>
+        <div>
+          <textarea
+            name="message"
+            rows={8}
+            cols={33}
+            className="w-full bg-darkred rounded-[4px] text-background text-xs px-4 py-2.5"
+            placeholder="Message..."
+          ></textarea>
+        </div>
+
+        <div className="flex justify-end">
+          <Button type="submit" className="bg-darkred text-background">
+            Submit
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}

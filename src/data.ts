@@ -3,7 +3,7 @@ export type Project = {
   description: string;
   stack: string[];
   externalLink?: string | null;
-  repoPath?: string | null;
+  repoLink?: string | null;
   filePath?: string | null;
 };
 
@@ -14,7 +14,7 @@ export const exampleProjects: Project[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     stack: ["React", "Typescript", "Tailwind", "Node.js"],
     externalLink: "#",
-    repoPath: "#",
+    repoLink: "#",
     filePath: "#",
   },
   {
@@ -31,6 +31,6 @@ export const exampleProjects: Project[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     stack: ["React", "Typescript", "Tailwind", "Node.js"],
     externalLink: "#",
-    repoPath: "#",
+    repoLink: "#",
   },
 ];

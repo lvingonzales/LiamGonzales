@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type { Project } from "../data";
 
 interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+  id: string;
   title: string;
   type: string;
   description: string;
@@ -10,7 +11,7 @@ interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export default function Carousel({
   title,
-  type,
+  id,
   description,
   className,
   projects,
@@ -18,9 +19,12 @@ export default function Carousel({
 }: CarouselProps) {
   return (
     <div
-      id={title}
+      id={id}
       {...rest}
-      className={clsx(className, "flex flex-col py-8 gap-4 w-full")}
+      className={clsx(
+        className,
+        "flex flex-col py-8 gap-4 w-full scroll-mt-[110px]",
+      )}
     >
       <div className="flex flex-col px-8 justify-center gap-1">
         <h5 className="text-base text-darkred">{title}</h5>
@@ -40,10 +44,10 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 function Card({ project, className, ...rest }: CardProps) {
-  const { title, description, stack, externalLink, repoPath, filePath } =
+  const { title, description, stack, externalLink, repoLink, filePath } =
     project;
   return (
-    <div className="rounded-[4px] w-[300px] h-[400px] bg-linear-to-b/oklch from-foreground to-transparent p-[1px] shrink-0 snap-start snap-always">
+    <div className="rounded-[4px] w-[300px] h-[400px] bg-linear-to-b/oklch from-foreground to-transparent px-[1px] py-[1.5px] shrink-0 snap-start snap-always">
       <div
         {...rest}
         className={clsx(
@@ -62,14 +66,54 @@ function Card({ project, className, ...rest }: CardProps) {
             return (
               <div
                 key={s}
-                className="flex items-center p-2 rounded-full bg-darkred text-background text-xs"
+                className="flex items-center px-2 py-1 rounded-full bg-darkred text-background text-xs"
               >
                 {s}
               </div>
             );
           })}
         </div>
-        <div className="flex py-2 justify-end items-center gap-4"></div>
+        <div className="flex py-2 justify-end items-center gap-4">
+          {externalLink && (
+            <div>
+              <a href={externalLink}>
+                <svg
+                  className="w-8 h-8 fill-darkred"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#link-icon"></use>
+                </svg>
+              </a>
+            </div>
+          )}
+          {repoLink && (
+            <div>
+              <a href={repoLink}>
+                <svg
+                  className="w-8 h-8 fill-darkred"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#github-icon"></use>
+                </svg>
+              </a>
+            </div>
+          )}
+          {filePath && (
+            <div>
+              <a href={filePath}>
+                <svg
+                  className="w-8 h-8 fill-darkred"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#download-icon"></use>
+                </svg>
+              </a>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 {
   "name": "liam-gonzales",
-  "main": "worker/index.ts",
+  "main": "worker/index.tsx",
   "compatibility_date": "2026-11-27",
   "assets": {
     "not_found_handling": "single-page-application",

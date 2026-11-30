@@ -1,6 +1,30 @@
+"use client";
+import { useState } from "react";
 import { Button } from "./buttons";
 
 export default function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        body: new FormData(form),
+      });
+
+      if (!res.ok) throw new Error();
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div id="contact-form" className="flex flex-col gap-2.5 scroll-mt-[110px]">
       <div className="flex flex-col justify-center gap-1 px-8">
@@ -13,7 +37,12 @@ export default function ContactForm() {
         </p>
       </div>
 
-      <form action="" className="px-8 flex flex-col py-8 gap-2.5">
+      <form
+        action="/api/contact"
+        method="POST"
+        onSubmit={handleSubmit}
+        className="px-8 flex flex-col py-8 gap-2.5"
+      >
         <div>
           <input
             type="text"
@@ -58,6 +87,7 @@ export default function ContactForm() {
             name="message"
             rows={8}
             cols={33}
+            required
             className="w-full bg-darkred rounded-[4px] text-background text-xs px-4 py-2.5"
             placeholder="Message..."
           ></textarea>
@@ -74,7 +104,13 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end items-center gap-4">
+          <p role="status" aria-live="polite" className="text-sm">
+            {status === "sending" && "Sending..."}
+            {status === "sent" && "Thanks, your message was sent."}
+            {status === "error" &&
+              "Something went wrong, please try again or email me directly."}
+          </p>
           <Button type="submit" className="bg-darkred text-background">
             Submit
           </Button>

@@ -14,7 +14,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "resend": "^6.41.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",

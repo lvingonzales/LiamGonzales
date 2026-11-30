@@ -63,6 +63,17 @@ export default function ContactForm() {
           ></textarea>
         </div>
 
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="company_url">Website</label>
+          <input
+            type="text"
+            id="company_url"
+            name="company_url"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         <div className="flex justify-end">
           <Button type="submit" className="bg-darkred text-background">
             Submit

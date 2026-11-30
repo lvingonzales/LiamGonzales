@@ -35,8 +35,8 @@ export function Header() {
       <div
         id="#nav"
         className={clsx(
-          "py-16 absolute w-screen h-screen max-w-[402px] bg-foreground top-0 left-0 transition-transform duration-600 ease-out z-10 overscroll-contain overflow-y-auto flex flex-col gap-4",
-          { "-translate-y-full": !isActive },
+          "py-16 absolute w-screen h-screen sm:max-w-[402px] -translate-x-full  bg-foreground top-0 left-0 transition-transform duration-600 ease-out z-10 overscroll-contain overflow-y-auto flex flex-col gap-4",
+          { "translate-x-0 ": isActive },
         )}
       >
         <div className="flex w-full justify-end px-8">

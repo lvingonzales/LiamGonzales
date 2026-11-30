@@ -8,7 +8,7 @@ interface StatusButtonProps extends ButtonProps {
   availability: string;
 }
 
-const buttonClasses = "rounded-full ";
+const buttonClasses = "rounded-full cursor-pointer";
 
 export function Button({ children, className, ...rest }: ButtonProps) {
   return (

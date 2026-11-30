@@ -76,7 +76,7 @@ function Card({ project, className, ...rest }: CardProps) {
         <div className="flex py-2 justify-end items-center gap-4">
           {externalLink && (
             <div>
-              <a href={externalLink}>
+              <a href={externalLink} className="cursor-pointer">
                 <svg
                   className="w-8 h-8 fill-darkred"
                   role="presentation"
@@ -89,7 +89,7 @@ function Card({ project, className, ...rest }: CardProps) {
           )}
           {repoLink && (
             <div>
-              <a href={repoLink}>
+              <a href={repoLink} className="cursor-pointer">
                 <svg
                   className="w-8 h-8 fill-darkred"
                   role="presentation"
@@ -102,7 +102,7 @@ function Card({ project, className, ...rest }: CardProps) {
           )}
           {filePath && (
             <div>
-              <a href={filePath}>
+              <a href={filePath} className="cursor-pointer">
                 <svg
                   className="w-8 h-8 fill-darkred"
                   role="presentation"
